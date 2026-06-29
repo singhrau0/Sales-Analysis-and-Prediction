@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExpoSale | Analytics Dashboard</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #1f2a44, #090d16 45%, #05070d);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.45;
+            z-index: 0;
+        }
+
+        .glow-one {
+            background: #00e5ff;
+            top: -120px;
+            left: -120px;
+        }
+
+        .glow-two {
+            background: #8a5cff;
+            right: -140px;
+            bottom: 160px;
+        }
+
+        .glow-three {
+            background: #00ff9d;
+            left: 35%;
+            bottom: -180px;
+            opacity: 0.22;
+        }
+
+        header {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 15, 0.78);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #00e5ff, #8a5cff);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 28px rgba(0, 229, 255, 0.4);
+            transform: rotate(-8deg);
+        }
+
+        .logo-icon span {
+            font-weight: 900;
+            color: #05070d;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: #c8d1e6;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00e5ff;
+        }
+
+        .analytics-btn {
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #00e5ff, #8a5cff);
+            color: #05070d !important;
+            font-weight: 800;
+            box-shadow: 0 12px 35px rgba(0, 229, 255, 0.25);
+            transition: 0.3s ease;
+        }
+
+        .analytics-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 45px rgba(138, 92, 255, 0.35);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: auto;
+            padding: 78px 24px 42px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .badge {
+            width: fit-content;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #b8f7ff;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            line-height: 1.03;
+            letter-spacing: -2.8px;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #00e5ff, #8a5cff, #00ff9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: #c8d1e6;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 15px 26px;
+            border-radius: 16px;
+            font-weight: 800;
+            transition: 0.3s ease;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #00e5ff, #8a5cff);
+            color: #05070d;
+            box-shadow: 0 18px 45px rgba(0, 229, 255, 0.22);
+        }
+
+        .secondary-btn {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .primary-btn:hover,
+        .secondary-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .summary-card {
+            padding: 28px;
+            border-radius: 30px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.38);
+            backdrop-filter: blur(18px);
+            transform-style: preserve-3d;
+            animation: float3d 6s ease-in-out infinite;
+        }
+
+        @keyframes float3d {
+            0%, 100% {
+                transform: rotateX(7deg) rotateY(-8deg) translateY(0);
+            }
+            50% {
+                transform: rotateX(2deg) rotateY(8deg) translateY(-14px);
+            }
+        }
+
+        .summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .window-dots span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #00e5ff;
+        }
+
+        .window-dots span:nth-child(2) {
+            background: #8a5cff;
+        }
+
+        .window-dots span:nth-child(3) {
+            background: #00ff9d;
+        }
+
+        .summary-title {
+            color: #dbe7ff;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .mini-stat {
+            padding: 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mini-stat small {
+            color: #aebbd8;
+            font-size: 0.78rem;
+        }
+
+        .mini-stat h3 {
+            margin-top: 8px;
+            font-size: 1.7rem;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 50px 24px 90px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            letter-spacing: -1.5px;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: #aebbd8;
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .dashboard-shell {
+            padding: 22px;
+            border-radius: 34px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.035));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 40px 110px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-shell::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), transparent 40%, rgba(138, 92, 255, 0.2));
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .dashboard-header {
+            position: relative;
+            z-index: 2;
+            padding: 16px 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-header-left h3 {
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+
+        .dashboard-header-left p {
+            color: #aebbd8;
+            font-size: 0.92rem;
+        }
+
+        .live-pill {
+            padding: 10px 16px;
+            border-radius: 999px;
+            color: #b8f7ff;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.24);
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .tableau-frame {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            border-radius: 26px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .tableauPlaceholder {
+            width: 100%;
+            min-height: 854px;
+        }
+
+        .tableauViz {
+            width: 100% !important;
+            border: none;
+        }
+
+        .insight-grid {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .insight-card {
+            padding: 26px;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: 0.35s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 26px 65px rgba(0, 0, 0, 0.32);
+        }
+
+        .insight-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 17px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #00e5ff, #8a5cff);
+            color: #05070d;
+            font-size: 1.45rem;
+            margin-bottom: 18px;
+        }
+
+        .insight-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .insight-card p {
+            color: #b8c4dd;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            padding: 32px 24px;
+            text-align: center;
+            color: #8d99b5;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .badge,
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .summary-card {
+                max-width: 520px;
+                margin: auto;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .tableauPlaceholder {
+                min-height: 950px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 16px;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .analytics-btn {
+                padding: 10px 16px;
+            }
+
+            .hero {
+                padding: 52px 18px 32px;
+            }
+
+            .hero-content h1 {
+                letter-spacing: -1.8px;
+            }
+
+            .section {
+                padding: 40px 16px 70px;
+            }
+
+            .dashboard-shell {
+                padding: 12px;
+                border-radius: 26px;
+            }
+
+            .dashboard-header {
+                padding: 14px 12px 20px;
+            }
+
+            .tableau-frame {
+                border-radius: 20px;
+            }
+
+            .tableauPlaceholder {
+                min-height: 1227px;
+            }
+
+            .mini-stats,
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+
+        <header>
+            <nav class="navbar">
+                <a href="/" class="logo">
+                    <div class="logo-icon">
+                        <span>E</span>
+                    </div>
+                    ExpoSale
+                </a>
+
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/#features">Features</a>
+                    <a href="/#business">Business</a>
+                    <a href="/#growth">Growth</a>
+                    <a href="/analytics" class="analytics-btn">Analytics</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="badge">Live Tableau Dashboard • Sales Loss Analysis • Business Intelligence</div>
+
+                        <h1>
+                            ExpoSale <span>Analytics</span>
+                        </h1>
+
+                        <p>
+                            Explore ExpoSale's interactive Tableau dashboard to understand loss patterns,
+                            sales performance, business risk areas, and decision-making insights in one premium analytics view.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#tableau-dashboard" class="primary-btn">Open Dashboard</a>
+                            <a href="/" class="secondary-btn">Back to Home</a>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-top">
+                            <div class="window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="summary-title">Analytics Summary</div>
+                        </div>
+
+                        <div class="mini-stats">
+                            <div class="mini-stat">
+                                <small>Dashboard Type</small>
+                                <h3>BI</h3>
+                            </div>
+
+                            <div class="mini-stat">
+                                <small>Source</small>
+                                <h3>Tableau</h3>
+                            </div>
+
+                            <div class="mini-stat">
+                                <small>Focus Area</small>
+                                <h3>Loss</h3>
+                            </div>
+
+                            <div class="mini-stat">
+                                <small>Status</small>
+                                <h3>Live</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="tableau-dashboard">
+                <div class="section-heading">
+                    <h2>Loss Analysis Dashboard</h2>
+                    <p>
+                        This embedded Tableau dashboard is directly connected using Tableau Public embed code.
+                        Users can interact with filters, charts, and dashboard controls from inside your Flask page.
+                    </p>
+                </div>
+
+                <div class="dashboard-shell">
+                    <div class="dashboard-header">
+                        <div class="dashboard-header-left">
+                            <h3>ExpoSale Tableau Analytics</h3>
+                            <p>Interactive business dashboard embedded directly inside analytics.html</p>
+                        </div>
+
+                        <div class="live-pill">● Tableau Live View</div>
+                    </div>
+
+                    <div class="tableau-frame">
+                        <div class='tableauPlaceholder' id='viz1782742434154' style='position: relative'>
+                            <noscript>
+                                <a href='#'>
+                                    <img alt='Loss Analysis'
+                                         src='https://public.tableau.com/static/images/M9/M9GM3QKNR/1_rss.png'
+                                         style='border: none; width: 100%;' />
+                                </a>
+                            </noscript>
+
+                            <object class='tableauViz' style='display:none;'>
+                                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                                <param name='embed_code_version' value='3' />
+                                <param name='path' value='shared/M9GM3QKNR' />
+                                <param name='toolbar' value='yes' />
+                                <param name='static_image' value='https://public.tableau.com/static/images/M9/M9GM3QKNR/1.png' />
+                                <param name='animate_transition' value='yes' />
+                                <param name='display_static_image' value='yes' />
+                                <param name='display_spinner' value='yes' />
+                                <param name='display_overlay' value='yes' />
+                                <param name='display_count' value='yes' />
+                                <param name='language' value='en-US' />
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon">📉</div>
+                        <h3>Loss Tracking</h3>
+                        <p>
+                            Analyze where losses are happening and identify weak areas in the sales process.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">📊</div>
+                        <h3>Interactive BI</h3>
+                        <p>
+                            Use Tableau filters, visuals, and dashboard controls directly inside your Flask application.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">🚀</div>
+                        <h3>Business Decisions</h3>
+                        <p>
+                            Turn dashboard observations into practical actions for sales improvement and growth.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 ExpoSale. Analytics dashboard powered by Tableau Public.</p>
+        </footer>
+
+    </div>
+
+    <script type='text/javascript'>
+        var divElement = document.getElementById('viz1782742434154');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+
+        function resizeTableauDashboard() {
+            var width = divElement.offsetWidth;
+
+            vizElement.style.width = '100%';
+
+            if (width > 900) {
+                vizElement.style.height = '854px';
+                divElement.style.minHeight = '854px';
+            } else if (width > 600) {
+                vizElement.style.height = '950px';
+                divElement.style.minHeight = '950px';
+            } else {
+                vizElement.style.height = '1227px';
+                divElement.style.minHeight = '1227px';
+            }
+        }
+
+        resizeTableauDashboard();
+
+        window.addEventListener('resize', resizeTableauDashboard);
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+</body>
+</html>
